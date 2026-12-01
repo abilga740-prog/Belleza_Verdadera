@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Administra las categorías de productos de BELLEZA VERDADERA.">
+    <meta name="author" content="BELLEZA VERDADERA">
+    <meta name="theme-color" content="#fff0f5">
+
+    <title>Categorías | BELLEZA VERDADERA</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E%F0%9F%92%84%3C/text%3E%3C/svg%3E">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            margin: 0;
+            padding: 30px;
+            color: #5a3045;
+        }
+
+        .contenedor {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #e8c5d5;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid #f2cbd7;
+            padding-bottom: 18px;
+        }
+
+        h1 {
+            color: #c05283;
+        }
+
+        h2 {
+            color: #873e5b;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        nav a {
+            color: #a64270;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        form.agregar {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #e5b5ca;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #c05283;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #963d68;
+        }
+
+        .categoria {
+            background: #fff0f5;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nombre-categoria {
+            font-weight: bold;
+        }
+
+        .eliminar-form {
+            margin: 0;
+        }
+
+        .boton-eliminar {
+            background: #873e5b;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 20px;
+            color: #c05283;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #873e5b;
+            outline-offset: 3px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #805c6b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 12px;
+            }
+
+            .contenedor {
+                padding: 20px;
+            }
+
+            form.agregar {
+                flex-direction: column;
+            }
+
+            .categoria {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .eliminar-form,
+            .boton-eliminar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+            <h1>🌸 Administrar categorías</h1>
+            <p>
+                Cada categoría ayuda a organizar y descubrir
+                los productos de BELLEZA VERDADERA.
+            </p>
+        </header>
+
+        <nav aria-label="Navegación de categorías">
+            <a href="{{ url_for('administracion') }}">
+                Volver al panel de administración
+            </a>
+        </nav>
+
+        <main>
+
+            <section aria-labelledby="agregar-titulo">
+
+                <h2 id="agregar-titulo">Agregar una nueva categoría</h2>
+
+                <form class="agregar" method="POST">
+
+                    <div style="flex: 1;">
+                        <label for="nombre">Nombre de la categoría:</label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Ej. Maquillaje"
+                            maxlength="60"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit">
+                        Agregar categoría
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section aria-labelledby="lista-titulo">
+
+                <h2 id="lista-titulo">Categorías registradas</h2>
+
+                {% for categoria in categorias %}
+
+                    <article class="categoria">
+
+                        <span class="nombre-categoria">
+                            {{ categoria.nombre }}
+                        </span>
+
+                        <form
+                            class="eliminar-form"
+                            method="POST"
+                            action="{{ url_for('eliminar_categoria', id=categoria.id) }}"
+                            onsubmit="return confirm('¿Deseas eliminar esta categoría?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="boton-eliminar"
+                                aria-label="Eliminar categoría {{ categoria.nombre }}"
+                            >
+                                Eliminar
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                {% else %}
+
+                    <div class="vacio" role="status">
+                        <p>Aún no hay categorías registradas.</p>
+                        <p>Agrega una categoría para comenzar a organizar tu tienda. 💗</p>
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+            <a class="volver" href="{{ url_for('administracion') }}">
+                ← Volver al panel
+            </a>
+
+        </main>
+
+        <footer>
+            <p>
+                BELLEZA VERDADERA &hearts;
+                Proyecto desarrollado por Fernanda Abigail Rodríguez Guerra. © 2026 · Todos los derechos reservados a su autora. &copy; 2026.
+            </p>
+            <p>Calidad&nbsp;y estilo &reg;&trade; para ti.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

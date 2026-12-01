@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Edita y actualiza los productos de BELLEZA VERDADERA.">
+    <meta name="author" content="BELLEZA VERDADERA">
+    <meta name="theme-color" content="#873e5b">
+
+    <title>Editar producto | BELLEZA VERDADERA</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E%F0%9F%92%84%3C/text%3E%3C/svg%3E">
+
+    <!-- Datos estructurados Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Editar producto",
+        "description": "Administración de productos de BELLEZA VERDADERA",
+        "inLanguage": "es",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "BELLEZA VERDADERA"
+        }
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f7;
+            color: #49343c;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #873e5b;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background: #f2cbd7;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #66384c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .formulario {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 3px 12px #e5c4ce;
+        }
+
+        h2 {
+            color: #a64f70;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .introduccion {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+            color: #873e5b;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #e5b8c8;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible,
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #873e5b;
+            outline-offset: 3px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #a64f70;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #873e5b;
+        }
+
+        .volver {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #873e5b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .mensaje {
+            background: #f9e3eb;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        footer {
+            background: #873e5b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .formulario {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>BELLEZA VERDADERA</h1>
+        <p>Administración de productos</p>
+    </header>
+
+    <nav aria-label="Navegación de administración">
+        <a href="{{ url_for('productos_admin') }}">
+            Volver a productos
+        </a>
+    </nav>
+
+    <main>
+
+        <section class="formulario" aria-labelledby="titulo-formulario">
+
+            <h2 id="titulo-formulario">Modificar producto 💄</h2>
+
+            <p class="introduccion">
+                Actualiza la información de tu producto.
+            </p>
+
+            {% with mensajes = get_flashed_messages() %}
+                {% for mensaje in mensajes %}
+                    <p class="mensaje" role="status">
+                        {{ mensaje }}
+                    </p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <label for="nombre">Nombre del producto:</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value="{{ producto.nombre }}"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="descripcion">Descripción:</label>
+                <textarea
+                    id="descripcion"
+                    name="descripcion"
+                    rows="4"
+                    placeholder="Describe el producto..."
+                >{{ producto.descripcion or '' }}</textarea>
+
+                <label for="precio">Precio:</label>
+                <input
+                    type="number"
+                    id="precio"
+                    name="precio"
+                    min="0.01"
+                    step="0.01"
+                    value="{{ producto.precio }}"
+                    required
+                >
+
+                <label for="categoria">Categoría:</label>
+                <select id="categoria" name="categoria" required>
+
+                    <option value="">Selecciona una categoría</option>
+
+                    {% for categoria in categorias %}
+                        <option
+                            value="{{ categoria.nombre }}"
+                            {% if producto.categoria == categoria.nombre %}selected{% endif %}
+                        >
+                            {{ categoria.nombre }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <label for="stock">Existencias:</label>
+                <input
+                    type="number"
+                    id="stock"
+                    name="stock"
+                    min="0"
+                    step="1"
+                    value="{{ producto.stock }}"
+                    required
+                >
+
+                <button type="submit">
+                    Guardar cambios
+                </button>
+
+            </form>
+
+            <a class="volver" href="{{ url_for('productos_admin') }}">
+                ← Volver a productos
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            BELLEZA VERDADERA &hearts;
+            Proyecto desarrollado por Fernanda Abigail Rodríguez Guerra.
+            &nbsp;Todos los derechos reservados a su autora.
+            &copy; 2026 &reg;&trade;
+        </p>
+        <p>Calidad y estilo para ti.</p>
+    </footer>
+
+</body>
+</html>

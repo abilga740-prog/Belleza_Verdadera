@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Consulta y administra el registro de ventas de BELLEZA VERDADERA.">
+    <meta name="author" content="BELLEZA VERDADERA">
+    <meta name="theme-color" content="#fff0f5">
+
+    <title>Registro de ventas | BELLEZA VERDADERA</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            margin: 0;
+            padding: 30px;
+            color: #5a3045;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #00000015;
+        }
+
+        h1 {
+            text-align: center;
+            color: #b34d78;
+        }
+
+        .descripcion {
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #f0cbdc;
+            text-align: center;
+        }
+
+        th {
+            background: #f8dce8;
+        }
+
+        tr:hover {
+            background: #fff8fb;
+        }
+
+        button, .volver {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 18px;
+            background: #b34d78;
+            color: white;
+            border: none;
+            text-decoration: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover, .volver:hover {
+            background: #91385f;
+        }
+
+        button:focus-visible, .volver:focus-visible {
+            outline: 3px solid #5a3045;
+            outline-offset: 3px;
+        }
+
+        .mensaje-vacio {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff8fb;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #80546a;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .contenedor {
+                padding: 16px;
+            }
+
+            th, td {
+                padding: 9px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <header>
+            <h1>Registro de ventas</h1>
+
+            <p class="descripcion">
+                Consulta las ventas realizadas en BELLEZA VERDADERA
+                y revisa su estado.
+            </p>
+        </header>
+
+        <section aria-labelledby="titulo-ventas">
+
+            <h2 id="titulo-ventas">Ventas registradas</h2>
+
+            {% if ventas %}
+
+            <div class="tabla-contenedor">
+
+                <table>
+                    <caption>
+                        Historial de ventas de BELLEZA VERDADERA
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Venta</th>
+                            <th scope="col">Cliente</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for venta in ventas %}
+
+                        <tr>
+                            <td>{{ venta.id }}</td>
+
+                            <td>{{ venta.cliente }}</td>
+
+                            <td>
+                                ${{ "%.2f"|format(venta.total) }}
+                            </td>
+
+                            <td>{{ venta.fecha }}</td>
+
+                            <td>{{ venta.estado }}</td>
+
+                            <td>
+                                {% if venta.estado == "Pendiente" %}
+
+                                <form
+                                    action="{{ url_for('cancelar_venta', id=venta.id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('¿Deseas cancelar esta venta?');"
+                                >
+                                    <button type="submit">
+                                        Cancelar venta
+                                    </button>
+                                </form>
+
+                                {% else %}
+
+                                <span>No disponible</span>
+
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <p class="mensaje-vacio" role="status">
+                Aún no hay ventas registradas.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+        <nav aria-label="Navegación del panel administrativo">
+            <a href="{{ url_for('administracion') }}" class="volver">
+                Volver al panel
+            </a>
+        </nav>
+
+        <footer>
+            <p>
+                BELLEZA VERDADERA &hearts;
+                Proyecto desarrollado por Fernanda Abigail Rodríguez Guerra. © 2026 · Todos los derechos reservados a su autora. &copy; 2026.
+            </p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

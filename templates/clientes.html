@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Consulta los clientes registrados en BELLEZA VERDADERA.">
+    <meta name="author" content="BELLEZA VERDADERA">
+    <meta name="theme-color" content="#fff0f5">
+
+    <title>Clientes | BELLEZA VERDADERA</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E%F0%9F%92%84%3C/text%3E%3C/svg%3E">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            margin: 0;
+            padding: 30px;
+            color: #5a3045;
+        }
+
+        .contenedor {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #e8c5d5;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid #f2cbd7;
+            padding-bottom: 18px;
+        }
+
+        h1 {
+            color: #c05283;
+        }
+
+        h2 {
+            color: #873e5b;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        nav a {
+            color: #a64270;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .cliente {
+            background: #fff0f5;
+            padding: 20px;
+            margin: 14px 0;
+            border-radius: 12px;
+            border-left: 5px solid #c05283;
+        }
+
+        .cliente p {
+            margin: 9px 0;
+        }
+
+        .etiqueta {
+            color: #873e5b;
+            font-weight: bold;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 20px;
+            color: #c05283;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #873e5b;
+            outline-offset: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #805c6b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .contenedor {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+            <h1>👥 Clientes registrados</h1>
+
+            <p>
+                En BELLEZA VERDADERA cada cliente forma parte
+                de nuestra comunidad.
+            </p>
+        </header>
+
+        <nav aria-label="Navegación de clientes">
+            <a href="{{ url_for('administracion') }}">
+                Volver al panel de administración
+            </a>
+        </nav>
+
+        <main>
+
+            <section aria-labelledby="lista-titulo">
+
+                <h2 id="lista-titulo">Lista de clientes</h2>
+
+                {% for cliente in clientes %}
+
+                    <article class="cliente">
+
+                        <p>
+                            <span class="etiqueta">Nombre:</span>
+                            {{ cliente.nombre }}
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Usuario:</span>
+                            {{ cliente.usuario }}
+                        </p>
+
+                        <p>
+                            <span class="etiqueta">Rol:</span>
+                            {{ cliente.rol }}
+                        </p>
+
+                    </article>
+
+                {% else %}
+
+                    <div class="vacio" role="status">
+                        <h3>Aún no hay clientes registrados.</h3>
+                        <p>
+                            Cuando se registren nuevos usuarios,
+                            aparecerán en esta sección.
+                        </p>
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+            <a class="volver" href="{{ url_for('administracion') }}">
+                ← Volver al panel
+            </a>
+
+        </main>
+
+        <footer>
+            <p>
+                BELLEZA VERDADERA &hearts;
+                Proyecto desarrollado por Fernanda Abigail Rodríguez Guerra. © 2026 · Todos los derechos reservados a su autora. &copy; 2026.
+            </p>
+            <p>Calidad&nbsp;y estilo &reg;&trade; para ti.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

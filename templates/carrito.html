@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Consulta los productos que elegiste y finaliza tu compra en BELLEZA VERDADERA.">
+    <meta name="author" content="BELLEZA VERDADERA">
+    <meta name="theme-color" content="#fff5f7">
+
+    <title>Mi carrito | BELLEZA VERDADERA</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E%F0%9F%92%84%3C/text%3E%3C/svg%3E">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f7;
+            color: #49343c;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .contenedor {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px #e5c4ce;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid #f2cbd7;
+            padding-bottom: 18px;
+        }
+
+        h1 {
+            color: #a64f70;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        nav a {
+            color: #873e5b;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #873e5b;
+            outline-offset: 4px;
+        }
+
+        .producto {
+            padding: 18px;
+            border-bottom: 1px solid #f2cbd7;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px 10px;
+            text-align: left;
+            border-bottom: 1px solid #f2cbd7;
+        }
+
+        th {
+            background: #fff0f5;
+            color: #873e5b;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 23px;
+            font-weight: bold;
+            color: #a64f70;
+            margin-top: 25px;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #a64f70;
+            color: white;
+            text-decoration: none;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .boton:hover {
+            background: #873e5b;
+        }
+
+        .volver {
+            background: #873e5b;
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer {
+            text-align: center;
+            color: #805c6b;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .contenedor {
+                padding: 18px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 10px 5px;
+            }
+
+            .acciones {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .acciones a,
+            .acciones button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <header>
+            <h1>🛍️ Mi carrito de compras</h1>
+            <p>Los productos que elegiste para consentir tu esencia.</p>
+        </header>
+
+        <nav aria-label="Navegación del carrito">
+            <a href="{{ url_for('tienda') }}">Inicio de la tienda</a>
+            <a href="{{ url_for('ver_carrito') }}" aria-current="page">Mi carrito</a>
+        </nav>
+
+        <main>
+
+            {% if productos %}
+
+                <section aria-labelledby="productos-titulo">
+
+                    <h2 id="productos-titulo">Tus productos seleccionados</h2>
+
+                    <div style="overflow-x: auto;">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Producto</th>
+                                    <th scope="col">Precio</th>
+                                    <th scope="col">Cantidad</th>
+                                    <th scope="col">Subtotal</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for item in productos %}
+
+                                    <tr>
+                                        <td>{{ item.producto.nombre }}</td>
+
+                                        <td>
+                                            ${{ "%.2f"|format(item.producto.precio) }}
+                                        </td>
+
+                                        <td>{{ item.cantidad }}</td>
+
+                                        <td>
+                                            ${{ "%.2f"|format(item.subtotal) }}
+                                        </td>
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <p class="total" aria-live="polite">
+                        Total: ${{ "%.2f"|format(total) }}
+                    </p>
+
+                </section>
+
+                <section class="acciones" aria-label="Acciones de compra">
+
+                    <a href="{{ url_for('tienda') }}" class="boton volver">
+                        Seguir comprando
+                    </a>
+
+                    <form action="{{ url_for('finalizar_compra') }}" method="POST">
+                        <button type="submit" class="boton">
+                            Finalizar compra
+                        </button>
+                    </form>
+
+                </section>
+
+            {% else %}
+
+                <section class="vacio" aria-labelledby="carrito-vacio">
+
+                    <h2 id="carrito-vacio">Tu carrito está vacío 💗</h2>
+
+                    <p>
+                        Todavía no has agregado productos.
+                        Visita nuestra tienda y encuentra algo especial para ti.
+                    </p>
+
+                    <a href="{{ url_for('tienda') }}" class="boton">
+                        Ir a la tienda
+                    </a>
+
+                </section>
+
+            {% endif %}
+
+        </main>
+
+        <footer>
+            <p>
+                En BELLEZA VERDADERA celebramos tu esencia
+                &hearts; Proyecto desarrollado por Fernanda Abigail Rodríguez Guerra. © 2026 · Todos los derechos reservados a su autora. &copy; 2026.
+            </p>
+            <p>Calidad&nbsp;y estilo &reg;&trade; para ti.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

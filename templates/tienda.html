@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubre maquillaje, cuidado facial, productos para uñas y accesorios en BELLEZA VERDADERA.">
+    <meta name="author" content="Fernanda Abigail Rodríguez Guerra">
+    <meta name="theme-color" content="#873e5b">
+
+    <title>BELLEZA VERDADERA</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E%F0%9F%92%84%3C/text%3E%3C/svg%3E">
+
+    <!-- DATOS ESTRUCTURADOS -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "BELLEZA VERDADERA",
+        "description": "Tienda de maquillaje, cuidado facial, uñas y accesorios.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Romita",
+            "addressRegion": "Guanajuato",
+            "addressCountry": "MX"
+        }
+    }
+    </script>
+
+    <style>
+
+        .visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f7;
+            color: #49343c;
+        }
+
+        header {
+            background: #873e5b;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            margin-top: 8px;
+        }
+
+        nav {
+            background: #f2cbd7;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #66384c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #a64f70;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #873e5b;
+            outline-offset: 3px;
+        }
+
+        .bienvenida {
+            text-align: center;
+            padding: 45px 15px 25px;
+        }
+
+        .bienvenida h2 {
+            color: #a64f70;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .imagen-principal {
+            width: 110px;
+            height: 110px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .informacion {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px #e5c4ce;
+        }
+
+        .informacion h2,
+        .informacion h3 {
+            color: #984967;
+            margin-bottom: 15px;
+        }
+
+        .informacion ul,
+        .informacion ol {
+            margin: 12px 0 12px 25px;
+            line-height: 1.8;
+        }
+
+        .tabla-informacion {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+            background: white;
+        }
+
+        .tabla-informacion th,
+        .tabla-informacion td {
+            border: 1px solid #e2b6c5;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .tabla-informacion th {
+            background: #873e5b;
+            color: white;
+        }
+
+        .tabla-informacion tr:nth-child(even) {
+            background: #fff0f5;
+        }
+
+        .categorias {
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .categorias h2,
+        .catalogo h2 {
+            color: #a64f70;
+            margin-bottom: 25px;
+        }
+
+        .contenedor-categorias {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .categoria {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            box-shadow: 0 3px 12px #e5c4ce;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            color: #49343c;
+            text-align: center;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .categoria:hover,
+        .categoria.activa {
+            transform: translateY(-5px);
+            border-color: #c77998;
+            background: #fff0f5;
+        }
+
+        .categoria .emoji {
+            font-size: 42px;
+        }
+
+        .categoria h3 {
+            color: #984967;
+            margin: 12px 0;
+        }
+
+        .categoria-titulo {
+            display: block;
+            color: #984967;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .categoria-descripcion {
+            display: block;
+        }
+
+        .catalogo {
+            padding: 40px 25px;
+            max-width: 1250px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .herramientas {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .buscador {
+            width: 300px;
+            max-width: 100%;
+            padding: 13px;
+            border: 1px solid #e2b6c5;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .ordenar {
+            padding: 13px;
+            border: 1px solid #e2b6c5;
+            border-radius: 25px;
+            background: white;
+            color: #66384c;
+        }
+
+        .boton-todos {
+            background: #873e5b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 13px 22px;
+            cursor: pointer;
+        }
+
+        .contenedor-productos {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(210px, 1fr));
+            gap: 22px;
+        }
+
+        .producto {
+            background: white;
+            border-radius: 16px;
+            padding: 22px 18px;
+            box-shadow: 0 3px 12px #e5c4ce;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 18px #dcb2c1;
+        }
+
+        .producto-icono {
+            background: #fff0f5;
+            border-radius: 12px;
+            padding: 22px;
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .producto h3 {
+            color: #984967;
+            margin-bottom: 10px;
+        }
+
+        .producto p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .precio {
+            color: #a64f70;
+            font-size: 22px !important;
+            font-weight: bold;
+        }
+
+        .categoria-texto {
+            color: #986b7c;
+            font-size: 13px;
+        }
+
+        .agregar {
+            background: #a64f70;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 25px;
+            margin-top: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .agregar:hover {
+            background: #873e5b;
+        }
+
+        .sin-productos {
+            grid-column: 1 / -1;
+            padding: 30px;
+            color: #984967;
+        }
+
+        .ubicacion {
+            padding: 40px 20px;
+            text-align: center;
+            background: #fff0f5;
+        }
+
+        .ubicacion h2 {
+            color: #a64f70;
+            margin-bottom: 15px;
+            font-size: 25px;
+        }
+
+        .ubicacion p {
+            margin-bottom: 20px;
+        }
+
+        .mapa {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px #e5c4ce;
+        }
+
+        .mapa iframe {
+            display: block;
+            width: 100%;
+            height: 350px;
+            border: none;
+        }
+
+        .tutoriales {
+            padding: 45px 20px;
+            background: #fff0f5;
+            text-align: center;
+        }
+
+        .tutoriales h2 {
+            color: #a64f70;
+            margin-bottom: 12px;
+        }
+
+        .descripcion-tutoriales {
+            margin-bottom: 30px;
+            color: #704454;
+        }
+
+        .contenedor-videos {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: white;
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px #e5c4ce;
+            text-align: left;
+        }
+
+        .video-card h3 {
+            color: #984967;
+            margin: 12px 0;
+        }
+
+        .video-card p {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .video-card iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .video-creditos {
+            font-size: 12px;
+            color: #986b7c;
+            margin-top: 10px;
+        }
+
+        .ver-tutorial {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background: #f2cbd7;
+            color: #873e5b;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .ver-tutorial:hover {
+            background: #873e5b;
+            color: white;
+        }
+
+        .audio-seccion {
+            max-width: 700px;
+            margin: 25px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .audio-seccion h2 {
+            color: #984967;
+            margin-bottom: 15px;
+        }
+
+        .audio-seccion audio {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .video-nativo {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px #e5c4ce;
+            text-align: center;
+        }
+
+        .video-nativo h2 {
+            color: #a64f70;
+            margin-bottom: 15px;
+        }
+
+        .video-nativo video {
+            width: 100%;
+            max-height: 500px;
+            border-radius: 12px;
+            background: #000;
+        }
+
+        footer {
+            background: #873e5b;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            .bienvenida h2 {
+                font-size: 25px;
+            }
+
+            .catalogo {
+                padding: 30px 15px;
+            }
+
+            .mapa iframe {
+                height: 280px;
+            }
+
+            .tabla-informacion th,
+            .tabla-informacion td {
+                padding: 8px;
+                font-size: 13px;
+            }
+        }
+           /* MAPA DE IMAGEN */
+            .mapa-imagen {
+                max-width: 800px;
+                margin: 30px auto;
+                padding: 20px;
+                background: white;
+                border-radius: 16px;
+                text-align: center;
+                box-shadow: 0 3px 12px #e5c4ce;
+        }
+
+            .mapa-imagen h2,
+            .api-seccion h2,
+            .canvas-seccion h2,
+            .contacto h2 {
+                color: #a64f70;
+                margin-bottom: 15px;
+        }
+
+            .mapa-imagen img {
+                width: 100%;
+                max-width: 600px;
+                height: auto;
+                border-radius: 12px;
+        }
+
+            /* API */
+            .api-seccion,
+            .canvas-seccion,
+            .contacto {
+                max-width: 900px;
+                margin: 30px auto;
+                padding: 25px;
+                background: white;
+                border-radius: 16px;
+                box-shadow: 0 3px 12px #e5c4ce;
+                text-align: center;
+        }
+
+            .api-seccion button,
+            .contacto button {
+                background: #a64f70;
+                color: white;
+                border: none;
+                padding: 12px 20px;
+                border-radius: 20px;
+                cursor: pointer;
+                margin-top: 15px;
+        }
+
+            #consejo-api {
+                margin-top: 15px;
+                padding: 15px;
+                background: #fff0f5;
+                border-radius: 10px;
+        }
+
+            /* CANVAS */
+            #lienzo-belleza {
+                width: 100%;
+                max-width: 600px;
+                height: 220px;
+                border: 2px solid #e5b8c8;
+                border-radius: 12px;
+                background: #fff5f7;
+        }
+
+            /* FORMULARIO */
+            .contacto form {
+                display: grid;
+                gap: 12px;
+                text-align: left;
+        }
+
+            .contacto label {
+                font-weight: bold;
+                color: #873e5b;
+        }
+
+            .contacto input,
+            .contacto select,
+            .contacto textarea {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #e2b6c5;
+                border-radius: 8px;
+                font-family: Arial, sans-serif;
+        }
+
+            .contacto textarea {
+                resize: vertical;
+        }
+
+            #respuesta-contacto {
+                margin-top: 15px;
+                color: #873e5b;
+                font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>BELLEZA VERDADERA</h1>
+        <p>Tu belleza, tu esencia, tu estilo.</p>
+    </header>
+
+    <nav aria-label="Navegación principal">
+        <a href="/tienda">Inicio</a>
+        <a href="#ubicacion">📍 Ubicación</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#catalogo">Productos</a>
+        <a href="#tutoriales">🎬 Tutoriales</a>
+        <a href="{{ url_for('ver_carrito') }}" id="enlace-carrito">
+            🛍️ Carrito (
+            <span id="contador" aria-live="polite">
+                {{ session.get('carrito', {}).values()|sum }}
+            </span>)
+        </a>
+        <a href="{{ url_for('mis_compras') }}">📦 Mis compras</a>
+        <a href="/cerrar-sesion">Cerrar sesión</a>
+    </nav>
+
+    <main id="contenido-principal">
+
+        <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+
+            <h2 id="titulo-bienvenida">
+                ¡Bienvenida, {{ nombre }}!
+            </h2>
+
+            <p>Descubre productos para resaltar tu belleza y estilo.</p>
+
+            <img
+                class="imagen-principal"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%23fff0f5'/%3E%3Ctext x='50%25' y='65%25' font-size='55' text-anchor='middle'%3E%F0%9F%92%84%3C/text%3E%3C/svg%3E"
+                alt="Ilustración de un labial de maquillaje"
+            >
+
+        </section>
+
+
+        <!-- INFORMACIÓN DE LA TIENDA -->
+
+        <section class="informacion" aria-labelledby="titulo-informacion">
+
+            <h2 id="titulo-informacion">
+                Conoce BELLEZA VERDADERA
+            </h2>
+
+            <p>
+                En nuestra tienda encontrarás productos para
+                maquillaje, cuidado facial, uñas y accesorios.
+                Queremos ayudarte a expresar tu estilo y esencia.
+            </p>
+
+            <h3>¿Qué puedes encontrar?</h3>
+
+            <ul>
+                <li>Productos de maquillaje.</li>
+                <li>Artículos para el cuidado facial.</li>
+                <li>Productos para uñas.</li>
+                <li>Accesorios de belleza.</li>
+            </ul>
+
+            <h3>¿Cómo comprar?</h3>
+
+            <ol>
+                <li>Explora nuestro catálogo.</li>
+                <li>Elige los productos que te interesan.</li>
+                <li>Agrega los productos a tu carrito.</li>
+                <li>Revisa tu compra y finalízala.</li>
+            </ol>
+
+            <h3>Información de nuestras categorías</h3>
+
+            <table class="tabla-informacion">
+                <thead>
+                    <tr>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Productos</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Maquillaje</td>
+                        <td>Labiales, bases y sombras.</td>
+                    </tr>
+                    <tr>
+                        <td>Cuidado facial</td>
+                        <td>Productos para tu rutina.</td>
+                    </tr>
+                    <tr>
+                        <td>Uñas</td>
+                        <td>Esmaltes y accesorios.</td>
+                    </tr>
+                    <tr>
+                        <td>Accesorios</td>
+                        <td>Detalles para cada ocasión.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top: 18px; text-align: center;">
+                EN BELLEZA VERDADERA celebramos tu esencia
+                &hearts; Proyecto desarrollado por Fernanda Abigail Rodríguez Guerra. © 2026 · Todos los derechos reservados a su autora. &copy; 2026.
+                Calidad y estilo &reg; para ti.
+                Precios en &euro;&nbsp; y mucho más.
+            </p>
+
+        </section>
+
+        <!-- UBICACIÓN -->
+
+        <section class="ubicacion" id="ubicacion"
+                 aria-labelledby="titulo-ubicacion">
+
+            <h2 id="titulo-ubicacion">
+                📍 Visítanos en BELLEZA VERDADERA
+            </h2>
+
+            <p>
+                También puedes encontrarnos en nuestra
+                tienda física en Romita, Guanajuato.
+            </p>
+
+            <div class="mapa">
+
+                <iframe
+                    src="https://www.google.com/maps?q=Romita%2C%20Guanajuato%2C%20Mexico&output=embed"
+                    title="Mapa de ubicación de Romita, Guanajuato"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+            <p>¡Será un placer atenderte!</p>
+
+        </section>
+
+        <!-- MAPA DE IMAGEN HTML -->
+<section class="mapa-imagen" aria-labelledby="titulo-mapa-imagen">
+    <h2 id="titulo-mapa-imagen">Explora nuestra tienda</h2>
+    <p>Selecciona una zona de la ilustración para conocer nuestras categorías.</p>
+
+    <img
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='220' viewBox='0 0 600 220'%3E%3Crect width='600' height='220' rx='20' fill='%23fff0f5'/%3E%3Crect x='10' y='10' width='140' height='200' rx='15' fill='%23f2cbd7'/%3E%3Crect x='160' y='10' width='140' height='200' rx='15' fill='%23f8dce6'/%3E%3Crect x='310' y='10' width='140' height='200' rx='15' fill='%23f2cbd7'/%3E%3Crect x='460' y='10' width='130' height='200' rx='15' fill='%23f8dce6'/%3E%3Cg font-size='55' text-anchor='middle'%3E%3Ctext x='80' y='105'%3E%F0%9F%92%84%3C/text%3E%3Ctext x='230' y='105'%3E%F0%9F%A7%B4%3C/text%3E%3Ctext x='380' y='105'%3E%F0%9F%92%85%3C/text%3E%3Ctext x='525' y='105'%3E%F0%9F%8C%B8%3C/text%3E%3C/g%3E%3Cg font-size='15' text-anchor='middle' fill='%2366384c'%3E%3Ctext x='80' y='150'%3EMaquillaje%3C/text%3E%3Ctext x='230' y='150'%3ECuidado facial%3C/text%3E%3Ctext x='380' y='150'%3EU%C3%B1as%3C/text%3E%3Ctext x='525' y='150'%3EAccesorios%3C/text%3E%3C/g%3E%3C/svg%3E"
+        alt="Ilustración con cuatro zonas interactivas de categorías de belleza"
+        usemap="#mapa-categorias"
+        width="600"
+        height="220">
+
+    <map name="mapa-categorias">
+        <area shape="rect" coords="10,10,150,210"
+              href="#catalogo" alt="Maquillaje"
+              onclick="filtrarCategoria('Maquillaje'); return false;">
+
+        <area shape="rect" coords="160,10,300,210"
+              href="#catalogo" alt="Cuidado facial"
+              onclick="filtrarCategoria('Cuidado facial'); return false;">
+
+        <area shape="rect" coords="310,10,450,210"
+              href="#catalogo" alt="Uñas"
+              onclick="filtrarCategoria('Uñas'); return false;">
+
+        <area shape="rect" coords="460,10,590,210"
+              href="#catalogo" alt="Accesorios"
+              onclick="filtrarCategoria('Accesorios'); return false;">
+    </map>
+</section>
+
+<!-- API CON FETCH -->
+<section class="api-seccion" aria-labelledby="titulo-api">
+    <h2 id="titulo-api">Un consejo para tu día</h2>
+    <p>Consulta una frase aleatoria mediante una API externa.</p>
+
+    <button type="button" onclick="obtenerConsejo()">
+        Obtener consejo
+    </button>
+
+    <p id="consejo-api" role="status" aria-live="polite">
+        Presiona el botón para consultar la API.
+    </p>
+</section>
+
+<!-- CANVAS INTERACTIVO -->
+<section class="canvas-seccion" aria-labelledby="titulo-canvas">
+    <h2 id="titulo-canvas">Nuestro espacio creativo 💗</h2>
+    <p>Selecciona una de las tres zonas para descubrir algo especial.</p>
+
+    <canvas id="lienzo-belleza"
+            width="600"
+            height="220"
+            role="group"
+            aria-label="Mapa creativo interactivo de belleza">
+        Tu navegador no soporta Canvas.
+    </canvas>
+
+    <div class="herramientas">
+        <button type="button" onclick="seleccionarZona(0)">
+            💄 Maquillaje
+        </button>
+        <button type="button" onclick="seleccionarZona(1)">
+            🧴 Cuidado facial
+        </button>
+        <button type="button" onclick="seleccionarZona(2)">
+            💅 Uñas
+        </button>
+    </div>
+
+    <p id="mensaje-creativo" role="status" aria-live="polite">
+        ¡Toca una zona del mapa para comenzar!
+    </p>
+</section>
+
+        <!-- CATEGORÍAS -->
+
+        <section class="categorias" id="categorias"
+                 aria-labelledby="titulo-categorias">
+
+            <h2 id="titulo-categorias">
+                Explora nuestras categorías
+            </h2>
+
+            <button class="categoria" type="button"
+        aria-label="Ver productos de maquillaje"
+        onclick="filtrarCategoria('Maquillaje')">
+
+    <span class="emoji" aria-hidden="true">💄</span>
+    <span class="categoria-titulo">Maquillaje</span>
+    <span class="categoria-descripcion">Labiales, bases y sombras.</span>
+
+</button>
+
+                <button class="categoria" type="button"
+        aria-label="Ver productos de cuidado facial"
+        onclick="filtrarCategoria('Cuidado facial')">
+
+    <span class="emoji" aria-hidden="true">🧴</span>
+    <span class="categoria-titulo">Cuidado facial</span>
+    <span class="categoria-descripcion">Productos para tu rutina.</span>
+
+</button>
+
+                
+
+                    <button class="categoria" type="button"
+        aria-label="Ver productos para uñas"
+        onclick="filtrarCategoria('Uñas')">
+
+    <span class="emoji" aria-hidden="true">💅</span>
+    <span class="categoria-titulo">Uñas</span>
+    <span class="categoria-descripcion">Todo para tus uñas.</span>
+
+</button>
+
+                <button class="categoria" type="button"
+        aria-label="Ver accesorios"
+        onclick="filtrarCategoria('Accesorios')">
+
+    <span class="emoji" aria-hidden="true">🌸</span>
+    <span class="categoria-titulo">Accesorios</span>
+    <span class="categoria-descripcion">Detalles para cada ocasión.</span>
+
+</button>
+
+        </section>
+
+        <!-- CATÁLOGO -->
+
+        <section class="catalogo" id="catalogo"
+                 aria-labelledby="titulo-catalogo">
+
+            <h2 id="titulo-catalogo">
+                Todos nuestros productos 💗
+            </h2>
+
+            <div class="herramientas">
+
+                <label for="buscador" class="visualmente-oculto">
+                    Buscar productos
+                </label>
+
+                <input
+                    type="text"
+                    id="buscador"
+                    class="buscador"
+                    placeholder="Buscar productos..."
+                    aria-label="Buscar productos por nombre"
+                    oninput="buscarProductos()"
+                >
+
+                <label for="ordenar" class="visualmente-oculto">
+                    Ordenar productos
+                </label>
+
+                <select
+                    id="ordenar"
+                    class="ordenar"
+                    aria-label="Ordenar productos"
+                    onchange="ordenarProductos()"
+                >
+                    <option value="normal">Ordenar productos</option>
+                    <option value="menor">Precio: menor a mayor</option>
+                    <option value="mayor">Precio: mayor a menor</option>
+                    <option value="nombre">Nombre: A - Z</option>
+                </select>
+
+                <button class="boton-todos" type="button"
+                        onclick="mostrarTodos()">
+                    Ver todos
+                </button>
+
+            </div>
+
+            <div class="contenedor-productos" id="lista-productos"
+                 aria-live="polite">
+
+                {% for producto in productos %}
+
+                    <article
+                        class="producto"
+                        data-categoria="{{ producto.categoria }}"
+                        data-nombre="{{ producto.nombre }}"
+                        data-precio="{{ producto.precio }}"
+                    >
+
+                        <div class="producto-icono" aria-hidden="true">
+
+                            {% if producto.categoria == "Maquillaje" %}
+                                💄
+                            {% elif producto.categoria == "Cuidado facial" %}
+                                🧴
+                            {% elif producto.categoria == "Uñas" %}
+                                💅
+                            {% else %}
+                                🌸
+                            {% endif %}
+
+                        </div>
+
+                        <h3>{{ producto.nombre }}</h3>
+
+                        <p>{{ producto.descripcion }}</p>
+
+                        <p class="precio">
+                            ${{ "%.2f"|format(producto.precio) }}
+                        </p>
+
+                        <p class="categoria-texto">
+                            {{ producto.categoria }}
+                        </p>
+
+                        {% if 'laminación' in producto.nombre|lower
+                              and 'ceja' in producto.nombre|lower %}
+
+                            <a href="#video-cejas" class="ver-tutorial"
+                               onclick="document.getElementById('reproductor-cejas').scrollIntoView({behavior:'smooth'}); return false;">
+                                ▶️ Ver tutorial de cejas
+                            </a>
+
+                        {% elif 'lámpara' in producto.nombre|lower
+                                or 'lampara' in producto.nombre|lower %}
+
+                            <a href="#video-lampara" class="ver-tutorial"
+                               onclick="document.getElementById('reproductor-lampara').scrollIntoView({behavior:'smooth'}); return false;">
+                                ▶️ Ver tutorial de lámpara
+                            </a>
+
+                        {% endif %}
+
+                        <p>
+                            Disponibles: {{ producto.stock }}
+                        </p>
+
+                        <form action="{{ url_for('agregar_carrito', id=producto.id) }}"
+                              method="POST">
+
+                            <button class="agregar" type="submit">
+                                Agregar al carrito 🛍️
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                {% else %}
+
+                    <p class="sin-productos">
+                        Próximamente tendremos productos disponibles.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- AUDIO -->
+
+        <section class="audio-seccion" aria-labelledby="titulo-audio">
+
+            <h2 id="titulo-audio">Audio de nuestra tienda</h2>
+
+            <p>
+                Reproductor de audio de BELLEZA VERDADERA.
+            </p>
+
+            <audio controls aria-label="Reproductor de audio de la tienda">
+                <source
+                    src="{{ url_for('static', filename='audio/ambiente.mp3') }}"
+                    type="audio/mpeg">
+                Tu navegador no puede reproducir este audio.
+            </audio>
+
+        </section>
+
+        <!-- TUTORIALES -->
+
+        <section class="tutoriales" id="tutoriales"
+                 aria-labelledby="titulo-tutoriales">
+
+            <h2 id="titulo-tutoriales">
+                🎬 Aprende con BELLEZA VERDADERA
+            </h2>
+
+            <p class="descripcion-tutoriales">
+                Descubre cómo funcionan algunos de nuestros
+                productos mediante videos educativos.
+            </p>
+
+            <div class="contenedor-videos">
+
+                <article class="video-card" id="video-cejas">
+
+                    <h3>💄 Laminación de cejas</h3>
+
+                    <p>
+                        Conoce cómo se realiza profesionalmente
+                        el tratamiento de laminación de cejas.
+                    </p>
+
+                    <iframe
+                        id="reproductor-cejas"
+                        src="https://www.youtube-nocookie.com/embed/U31PEDPf7OM"
+                        title="Tutorial profesional de laminación de cejas"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+
+                    <p class="video-creditos">
+                        Video: Chechu Beauty
+                    </p>
+
+                    <p class="video-creditos">
+                        Procedimiento profesional. Sigue las
+                        indicaciones del fabricante y la capacitación correspondiente.
+                    </p>
+
+                </article>
+
+                <article class="video-card" id="video-lampara">
+
+                    <h3>💅 Lámparas UV LED para uñas</h3>
+
+                    <p>
+                        Aprende a conocer las características
+                        y diferencias de las lámparas para uñas.
+                    </p>
+
+                    <iframe
+                        id="reproductor-lampara"
+                        src="https://www.youtube-nocookie.com/embed/7A5k9VxMq_0"
+                        title="Cómo elegir una lámpara UV LED"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+
+                    <p class="video-creditos">
+                        Video: Dan's Nails Official
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+<!-- VIDEO NATIVO HTML5 -->
+
+        <section class="video-nativo"
+                 aria-labelledby="titulo-video-nativo">
+
+            <h2 id="titulo-video-nativo">
+                🎥 Descubre el mundo de la belleza
+            </h2>
+
+            <p>
+                Un espacio visual para disfrutar de nuestra
+                pasión por el maquillaje y el cuidado personal.
+            </p>
+
+            <video controls
+                   preload="metadata"
+                   aria-label="Video de belleza y maquillaje">
+
+                <source
+                    src="{{ url_for('static', filename='video/belleza.mp4') }}"
+                    type="video/mp4">
+
+                Tu navegador no puede reproducir este video.
+
+            </video>
+
+            <p class="video-creditos">
+                Video de Pixabay, utilizado bajo su licencia de contenido.
+            </p>
+
+        </section>
+        <!-- FORMULARIO DE CONTACTO DEL CLIENTE -->
+
+<section class="contacto" aria-labelledby="titulo-contacto">
+
+    <h2 id="titulo-contacto">Contáctanos 💗</h2>
+
+    <p>
+        ¿Tienes alguna duda o comentario?
+        Completa el siguiente formulario.
+    </p>
+
+    <form action="{{ url_for('contacto') }}" method="POST">
+
+        <label for="nombre-contacto">Nombre completo:</label>
+        <input
+            type="text"
+            id="nombre-contacto"
+            name="nombre"
+            required
+            maxlength="100"
+            placeholder="Escribe tu nombre">
+
+        <label for="email-contacto">Correo electrónico:</label>
+        <input
+            type="email"
+            id="email-contacto"
+            name="email"
+            required
+            placeholder="ejemplo@correo.com">
+
+        <label for="telefono-contacto">Teléfono:</label>
+        <input
+            type="tel"
+            id="telefono-contacto"
+            name="telefono"
+            required
+            maxlength="20"
+            placeholder="Escribe tu teléfono">
+
+        <label for="asunto-contacto">Asunto:</label>
+        <select id="asunto-contacto" name="asunto" required>
+            <option value="">Selecciona un asunto</option>
+            <option value="Consulta">Consulta</option>
+            <option value="Producto">Información sobre un producto</option>
+            <option value="Pedido">Consulta sobre un pedido</option>
+            <option value="Sugerencia">Sugerencia</option>
+            <option value="Otro">Otro</option>
+        </select>
+
+        <label for="mensaje-contacto">Mensaje:</label>
+        <textarea
+            id="mensaje-contacto"
+            name="mensaje"
+            rows="5"
+            required
+            maxlength="1000"
+            placeholder="Escribe tu mensaje aquí..."></textarea>
+
+        <button type="submit">
+            Enviar mensaje 💌
+        </button>
+
+    </form>
+
+    <p id="respuesta-contacto" role="status" aria-live="polite">
+        Gracias por comunicarte con BELLEZA VERDADERA.
+    </p>
+
+</section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 BELLEZA VERDADERA</p>
+        <p>Tu belleza, tu esencia, tu estilo.</p>
+        <p>Hecho por &hearts; Fernanda Abigail Rodríguez Guerra en  Guanajuato.</p>
+    </footer>
+
+    <script>
+
+        let categoriaActual = "";
+
+        function activarCategoria(event, categoria) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                filtrarCategoria(categoria);
+            }
+        }
+
+        function filtrarCategoria(categoria) {
+
+            categoriaActual = categoria;
+
+            document.getElementById("buscador").value = "";
+
+            document.getElementById("titulo-catalogo").textContent =
+                "Productos de " + categoria;
+
+            document.querySelectorAll(".categoria").forEach(tarjeta => {
+
+                tarjeta.classList.toggle(
+                    "activa",
+                    tarjeta.querySelector(".categoria-titulo").textContent == categoria
+                );
+
+            });
+
+            actualizarProductos();
+
+            document.getElementById("catalogo").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function mostrarTodos() {
+
+            categoriaActual = "";
+
+            document.getElementById("buscador").value = "";
+
+            document.getElementById("titulo-catalogo").textContent =
+                "Todos nuestros productos 💗";
+
+            document.querySelectorAll(".categoria").forEach(tarjeta => {
+                tarjeta.classList.remove("activa");
+            });
+
+            actualizarProductos();
+        }
+
+        function buscarProductos() {
+
+            document.getElementById("titulo-catalogo").textContent =
+                "Resultados de búsqueda";
+
+            actualizarProductos();
+        }
+
+        function actualizarProductos() {
+
+            const busqueda = document
+                .getElementById("buscador")
+                .value
+                .toLowerCase()
+                .trim();
+
+            const productos = document.querySelectorAll(".producto");
+
+            let encontrados = 0;
+
+            productos.forEach(producto => {
+
+                const categoria = producto.dataset.categoria;
+                const nombre = producto.dataset.nombre.toLowerCase();
+
+                const coincideCategoria =
+                    categoriaActual === "" ||
+                    categoria === categoriaActual;
+
+                const coincideBusqueda =
+                    nombre.includes(busqueda);
+
+                const mostrar =
+                    coincideCategoria && coincideBusqueda;
+
+                producto.style.display = mostrar ? "block" : "none";
+
+                if (mostrar) {
+                    encontrados++;
+                }
+
+            });
+
+            const aviso = document.querySelector(".sin-resultados");
+
+            if (aviso) {
+                aviso.remove();
+            }
+
+            if (encontrados === 0) {
+
+                const mensaje = document.createElement("p");
+
+                mensaje.className = "sin-productos sin-resultados";
+
+                mensaje.textContent =
+                    "No encontramos productos en esta categoría.";
+
+                document
+                    .getElementById("lista-productos")
+                    .appendChild(mensaje);
+
+            }
+
+        }
+
+        function ordenarProductos() {
+
+            const lista = document.getElementById("lista-productos");
+
+            const productos = Array.from(
+                lista.querySelectorAll(".producto")
+            );
+
+            const orden = document.getElementById("ordenar").value;
+
+            productos.sort((a, b) => {
+
+                const precioA = Number(a.dataset.precio);
+                const precioB = Number(b.dataset.precio);
+
+                if (orden === "menor") {
+                    return precioA - precioB;
+                }
+
+                if (orden === "mayor") {
+                    return precioB - precioA;
+                }
+
+                if (orden === "nombre") {
+                    return a.dataset.nombre.localeCompare(b.dataset.nombre);
+                }
+
+                return 0;
+
+            });
+
+            productos.forEach(producto => {
+                lista.appendChild(producto);
+            });
+
+            actualizarProductos();
+        }
+
+// CONSULTA A UNA API EXTERNA Y TRADUCE EL CONSEJO
+async function obtenerConsejo() {
+    const resultado = document.getElementById("consejo-api");
+
+    resultado.textContent = "Consultando un consejo en español...";
+
+    try {
+        const respuesta = await fetch("https://dummyjson.com/quotes/random");
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo consultar la API.");
+        }
+
+        const datos = await respuesta.json();
+
+        const frase = encodeURIComponent(datos.quote);
+
+        const traduccion = await fetch(
+            `https://api.mymemory.translated.net/get?q=${frase}&langpair=en|es`
+        );
+
+        if (!traduccion.ok) {
+            throw new Error("No se pudo traducir el consejo.");
+        }
+
+        const resultadoTraduccion = await traduccion.json();
+
+        const consejo = resultadoTraduccion.responseData.translatedText;
+
+        if (!consejo || resultadoTraduccion.responseStatus !== 200) {
+            throw new Error("La traducción no está disponible.");
+        }
+
+        resultado.textContent = consejo + " — " + datos.author;
+
+    } catch (error) {
+        resultado.textContent =
+            "No fue posible obtener o traducir el consejo. Inténtalo más tarde.";
+    }
+}
+
+// CANVAS INTERACTIVO
+
+const zonasCreativas = [
+    {
+        nombre: "Maquillaje",
+        emoji: "💄",
+        mensaje: "¡Expresa tu estilo con nuestra colección de maquillaje!",
+        color: "#f2cbd7"
+    },
+    {
+        nombre: "Cuidado facial",
+        emoji: "🧴",
+        mensaje: "¡Dedica un momento especial al cuidado de tu piel!",
+        color: "#f8dce6"
+    },
+    {
+        nombre: "Uñas",
+        emoji: "💅",
+        mensaje: "¡Dale color y creatividad a tus uñas!",
+        color: "#f2cbd7"
+    }
+];
+
+function dibujarCanvas(zonaActiva = -1) {
+
+    const lienzo = document.getElementById("lienzo-belleza");
+
+    if (!lienzo) return;
+
+    const contexto = lienzo.getContext("2d");
+
+    contexto.clearRect(0, 0, 600, 220);
+
+    contexto.fillStyle = "#fff0f5";
+    contexto.fillRect(0, 0, 600, 220);
+
+    zonasCreativas.forEach((zona, indice) => {
+
+        const x = 10 + indice * 195;
+
+        contexto.fillStyle = zona.color;
+        contexto.fillRect(x, 15, 185, 190);
+
+        contexto.strokeStyle =
+            zonaActiva === indice ? "#873e5b" : "#c77998";
+
+        contexto.lineWidth = zonaActiva === indice ? 5 : 2;
+        contexto.strokeRect(x, 15, 185, 190);
+
+        contexto.textAlign = "center";
+        contexto.font = "48px Arial";
+        contexto.fillText(zona.emoji, x + 92, 95);
+
+        contexto.fillStyle = "#66384c";
+        contexto.font = "bold 16px Arial";
+        contexto.fillText(zona.nombre, x + 92, 135);
+
+        contexto.font = "13px Arial";
+        contexto.fillText("Toca para explorar", x + 92, 165);
+
+    });
+}
+
+function seleccionarZona(indice) {
+
+    const zona = zonasCreativas[indice];
+
+    if (!zona) return;
+
+    dibujarCanvas(indice);
+
+    document.getElementById("mensaje-creativo").textContent =
+        zona.emoji + " " + zona.mensaje;
+}
+
+// INICIAR CANVAS
+dibujarCanvas();
+
+    </script>
+
+</body>
+</html>
